@@ -1,0 +1,61 @@
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+websockets==14.1
+pydantic==2.10.6
+pydantic-settings==2.7.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+asyncpg==0.30.0
+
+# OCR
+paddlepaddle==3.0.0  # Updated to latest stable version
+paddleocr==2.9.1  # Updated to latest compatible version
+pix2text==1.1.1  # Updated to latest version
+pytesseract==0.3.13
+Pillow==11.0.0
+opencv-python==4.10.0.84
+
+# AI
+google-generativeai==0.8.3
+openai==1.54.5
+
+# Storage
+minio==7.2.3
+boto3==1.34.34
+
+# Message Queue
+celery==5.3.6
+redis==5.0.1
+kombu==5.3.5
+flower==2.0.1
+
+# HTTP Client
+httpx==0.28.1
+aiofiles==24.1.0
+requests==2.32.3
+
+# Utilities
+python-dotenv==1.0.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Monitoring
+prometheus-client==0.21.1
+sentry-sdk[fastapi]==2.22.0
+
+# Logging
+loguru==0.7.3
+python-json-logger==3.2.1
+
+# Data Processing
+numpy==1.26.4  # PaddleOCR requires numpy<2.0
+pandas==2.2.3
+
+# Validation
+email-validator==2.2.0
+phonenumbers==8.13.51
