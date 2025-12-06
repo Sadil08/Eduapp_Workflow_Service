@@ -53,6 +53,12 @@ class Question:
         if not self.question_text:
             raise ValueError("Question text cannot be empty")
         
+        # Handle None values
+        if self.marks is None:
+            self.marks = 0
+        if self.confidence_score is None:
+            self.confidence_score = 0.0
+        
         if self.marks < 0:
             raise ValueError("Marks cannot be negative")
         

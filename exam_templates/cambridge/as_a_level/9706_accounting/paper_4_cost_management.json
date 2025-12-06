@@ -1,0 +1,107 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "Accounting",
+    "subject_code": "9706",
+    "paper_number": "41",
+    "paper_name": "Cost and Management Accounting",
+    "has_sections": false,
+    "question_number_pattern": {
+        "regex": "^\\d+\\s+[A-Z(Read]",
+        "examples": [
+            "1 Read Source A",
+            "2 Read Source B",
+            "(a) Complete the following",
+            "(b) Calculate the net"
+        ],
+        "description": "Main questions numbered 1-2, sub-questions use (a), (b), (c) format"
+    },
+    "marks_pattern": {
+        "regex": "\\[(\\d+)\\]",
+        "examples": [
+            "[1]",
+            "[2]",
+            "[4]"
+        ]
+    },
+    "ignore_patterns": [
+        "^INSTRUCTIONS",
+        "^INFORMATION",
+        "^You must answer",
+        "^Answer all questions",
+        "^Use a black or dark",
+        "^Write your name",
+        "^Do not use",
+        "^Do not write on any bar",
+        "^You may use",
+        "^You should present",
+        "^You should show",
+        "^The total mark",
+        "^The number of marks",
+        "^The insert contains",
+        "^Cambridge International",
+        "^ACCOUNTING \\d+",
+        "^Paper \\d+",
+        "^May/June \\d+",
+        "^\\d+ hour",
+        "^\\.\\.\\.+",
+        "^\\* \\d+ \\*"
+    ],
+    "allowed_question_types": [
+        "CALCULATION",
+        "SHORT_ANSWER"
+    ],
+    "default_question_type": "CALCULATION",
+    "ai_prompt": {
+        "system": "You are extracting questions from Cambridge International A-Level Accounting Paper 4 (9706) - Cost and Management Accounting. This paper typically has 2 main questions (sometimes 3) that reference Source A and Source B from an insert. Each main question has multiple sub-parts labeled (a), (b), (c), etc. IMPORTANT: Extract each sub-part as a separate question. Include marks shown in brackets [X]. Questions focus on NPV, cash budgets, marginal costing, break-even analysis, and cost calculations.",
+        "few_shot_examples": [
+            {
+                "input": "1 Read Source A in the insert.\n(a) Complete the following table by calculating the net cash flow for each year of the project. [7]",
+                "output": {
+                    "number": "1(a)",
+                    "text": "Read Source A in the insert. Complete the following table by calculating the net cash flow for each year of the project.",
+                    "type": "CALCULATION",
+                    "marks": 7
+                }
+            },
+            {
+                "input": "(b) Calculate the net present value (NPV) of the project, assuming that day tickets are sold. [3]",
+                "output": {
+                    "number": "1(b)",
+                    "text": "Calculate the net present value (NPV) of the project, assuming that day tickets are sold.",
+                    "type": "CALCULATION",
+                    "marks": 3
+                }
+            },
+            {
+                "input": "(d) State two advantages and two disadvantages of using ARR. [4]",
+                "output": {
+                    "number": "1(d)",
+                    "text": "State two advantages and two disadvantages of using ARR (Accounting Rate of Return).",
+                    "type": "SHORT_ANSWER",
+                    "marks": 4
+                }
+            }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 4000
+    },
+    "validation_rules": {
+        "min_questions": 8,
+        "max_questions": 15,
+        "min_question_length": 20,
+        "max_question_length": 500,
+        "must_contain_keywords": [],
+        "forbidden_keywords": [
+            "INSTRUCTIONS",
+            "Answer all questions",
+            "total mark for this paper"
+        ],
+        "allow_subsections": true
+    },
+    "typical_duration_minutes": 60,
+    "total_marks": 50,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "Papers 41/42/43 are variants. Structure: 2 main questions (occasionally 3) referencing Insert Sources A, B. Each question has sub-parts (a), (b), (c)... Extract each sub-part separately. Marks in brackets [X]. Focus on cost accounting calculations: NPV, ARR, cash budgets, marginal costing, break-even."
+}

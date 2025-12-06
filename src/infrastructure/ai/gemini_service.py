@@ -1,6 +1,6 @@
 """Google Gemini AI service implementation."""
 
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from pathlib import Path
 import asyncio
 import json
@@ -78,37 +78,48 @@ Respond in JSON format:
             logger.error(f"Document classification failed: {e}")
             raise AIServiceError(f"Failed to classify document: {e}")
     
-    async def extract_questions(self, text: str) -> List[Dict[str, Any]]:
+    async def extract_questions(
+        self,
+        text: str,
+        max_questions: int = 20,
+        custom_prompt: Optional[str] = None,
+        temperature: Optional[float] = None,
+        max_tokens: Optional[int] = None
+    ) -> List[Dict[str, Any]]:
         """
-        Extract questions from document text.
+        Extract questions from text using AI.
         
         Args:
             text: Document text
+            max_questions: Maximum questions to extract
+            custom_prompt: Optional custom prompt (overrides default)
+            temperature: AI temperature setting
+            max_tokens: Max tokens for response
             
         Returns:
-            List of extracted questions
+            List of question dictionaries
         """
         try:
-            prompt = f"""Extract all questions from this exam paper. For each question, provide:
-- question_number: The question number (e.g., "1", "2a", "3(i)")
-- question_text: The full question text
-- question_type: MCQ, SHORT_ANSWER, ESSAY, TRUE_FALSE, FILL_IN_BLANK, NUMERICAL
-- marks: Number of marks (if mentioned)
-- has_diagram: true if question references a diagram/figure
+            # Build prompt
+            if custom_prompt:
+                prompt = custom_prompt
+            else:
+                prompt = f"""Extract all questions from the following exam paper text.
+For each question, provide:
+- number: question number
+- text: full question text
+- type: question type (ESSAY, MCQ, CALCULATION, etc.)
+- marks: marks allocated (if shown)
 
-Document text:
-{text}
+Important: 
+- Ignore instructions like "Answer Question 1" or "Section A"
+- Only extract actual questions students must answer
+- Limit to {max_questions} questions
 
-Respond with a JSON array of questions:
-[
-    {{
-        "question_number": "1",
-        "question_text": "...",
-        "question_type": "MCQ",
-        "marks": 2,
-        "has_diagram": false
-    }}
-]"""
+Text:
+{text[:4000]}
+
+Return as JSON array."""
             
             response = await self._generate_content(prompt)
             questions = self._parse_json_response(response)
@@ -234,8 +245,26 @@ Respond in JSON format:
             else:
                 json_str = response.strip()
             
-            return json.loads(json_str)
+            # Try to parse
+            parsed = json.loads(json_str)
+            return parsed
+            
         except json.JSONDecodeError as e:
             logger.error(f"Failed to parse JSON response: {e}")
-            logger.debug(f"Response was: {response}")
-            raise AIServiceError(f"Invalid JSON response from AI: {e}")
+            logger.error(f"Response content (first 500 chars): {response[:500]}")
+            
+            # Try to fix common issues
+            try:
+                # Sometimes AI uses single quotes instead of double quotes
+                import re
+                # Replace single quotes with double quotes for property names
+                fixed_json = re.sub(r"'(\w+)':", r'"\1":', json_str)
+                parsed = json.loads(fixed_json)
+                logger.info("Successfully parsed JSON after fixing quotes")
+                return parsed
+            except:
+                pass
+            
+            # If all parsing fails, return empty list
+            logger.warning("Returning empty list due to JSON parse failure")
+            return []

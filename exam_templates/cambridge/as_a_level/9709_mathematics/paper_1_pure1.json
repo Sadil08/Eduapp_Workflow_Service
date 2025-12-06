@@ -1,0 +1,92 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "Mathematics",
+    "subject_code": "9709",
+    "paper_number": "1",
+    "paper_name": "Pure Mathematics 1",
+    "has_sections": false,
+    "sections": [],
+    "question_number_pattern": {
+        "regex": "^\\d+\\s+",
+        "examples": [
+            "1 ",
+            "2 ",
+            "10 ",
+            "11 "
+        ],
+        "description": "Questions numbered 1, 2, 3... with space after"
+    },
+    "marks_pattern": {
+        "regex": "\\[(\\d+)\\]",
+        "examples": [
+            "[3]",
+            "[5]",
+            "[7]"
+        ],
+        "description": "Marks shown in square brackets"
+    },
+    "ignore_patterns": [
+        "^PURE MATHEMATICS",
+        "^Paper \\d+",
+        "^Additional Materials",
+        "^READ THESE INSTRUCTIONS",
+        "^Write your",
+        "^Answer all the questions",
+        "^Give non-exact",
+        "^The use of.*calculator",
+        "^At the end of the examination",
+        "^The number of marks",
+        "^UCLES \\d+",
+        "^\\[Turn over\\]",
+        "^Cambridge International"
+    ],
+    "allowed_question_types": [
+        "CALCULATION",
+        "STRUCTURED"
+    ],
+    "default_question_type": "CALCULATION",
+    "ai_prompt": {
+        "system": "You are extracting questions from Cambridge International A-Level Pure Mathematics 1 Paper (9709). This paper tests core mathematical concepts including algebra, functions, coordinate geometry, trigonometry, calculus (differentiation and integration), and series. Questions are numbered consecutively and often have multiple parts (a), (b), (c) with sub-parts (i), (ii). Marks are shown in square brackets [3], [5] etc. Extract each main question and its parts. IMPORTANT: Ignore headers, instructions, and administrative text.",
+        "few_shot_examples": [
+            {
+                "input": "1 Solve the equation 2x² + 5x - 3 = 0. [3]",
+                "output": {
+                    "number": "1",
+                    "text": "Solve the equation 2x² + 5x - 3 = 0.",
+                    "type": "CALCULATION",
+                    "marks": 3
+                }
+            },
+            {
+                "input": "5 (a) Differentiate x³ + 2x² - 5x with respect to x. [2]\n   (b) Hence find the coordinates of the stationary points. [4]",
+                "output": {
+                    "number": "5",
+                    "text": "(a) Differentiate x³ + 2x² - 5x with respect to x. [2]\n(b) Hence find the coordinates of the stationary points. [4]",
+                    "type": "CALCULATION",
+                    "marks": 6
+                }
+            }
+        ],
+        "temperature": 0.1,
+        "max_tokens": 4000
+    },
+    "validation_rules": {
+        "min_questions": 8,
+        "max_questions": 15,
+        "min_question_length": 15,
+        "max_question_length": 800,
+        "must_contain_keywords": [],
+        "forbidden_keywords": [
+            "Answer all",
+            "Additional Materials",
+            "READ THESE"
+        ],
+        "allow_subsections": true
+    },
+    "typical_duration_minutes": 105,
+    "total_marks": 75,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "Pure Math 1 typically has 10-12 questions. Questions often have parts (a), (b), (c) with further sub-divisions (i), (ii), (iii). Calculators permitted. Answers may require exact form (surds, π) or 3 significant figures."
+}

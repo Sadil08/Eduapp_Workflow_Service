@@ -35,6 +35,17 @@ class Settings(BaseSettings):
     # Redis
     redis_url: str = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
     
+    # Database (moved here for asyncpg property)
+    database_url: str = Field(
+        default="postgresql://workflow:workflow@localhost:5432/workflow_db",
+        alias="DATABASE_URL"
+    )
+    
+    @property
+    def async_database_url(self) -> str:
+        """Get async database URL (replace postgresql with postgresql+asyncpg)."""
+        return self.database_url.replace("postgresql://", "postgresql+asyncpg://")
+    
     # RabbitMQ
     rabbitmq_url: str = Field(
         default="amqp://guest:guest@localhost:5672/", 

@@ -1,0 +1,109 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "Accounting",
+    "subject_code": "9706",
+    "paper_number": "31",
+    "paper_name": "Financial Accounting",
+    "has_sections": false,
+    "question_number_pattern": {
+        "regex": "^\\d+\\s+[A-Z(Read]",
+        "examples": [
+            "1 Read Source A",
+            "2 Read Source B",
+            "3 Read Source C",
+            "(a) Explain why",
+            "(b) Calculate the"
+        ],
+        "description": "Main questions are numbered 1-3, sub-questions use (a), (b), (c) format"
+    },
+    "marks_pattern": {
+        "regex": "\\[(\\d+)\\]",
+        "examples": [
+            "[1]",
+            "[3]",
+            "[6]"
+        ]
+    },
+    "ignore_patterns": [
+        "^INSTRUCTIONS",
+        "^INFORMATION",
+        "^You must answer",
+        "^Answer all questions",
+        "^Use a black or dark",
+        "^Write your name",
+        "^Do not use",
+        "^Do not write on any bar",
+        "^You may use",
+        "^International accounting",
+        "^You should show",
+        "^The total mark",
+        "^The number of marks",
+        "^The insert contains",
+        "^Cambridge International",
+        "^ACCOUNTING \\d+",
+        "^Paper \\d+",
+        "^May/June \\d+",
+        "^\\d+ hour",
+        "^\\.\\.\\.+",
+        "^\\* \\d+ \\*"
+    ],
+    "allowed_question_types": [
+        "CALCULATION",
+        "SHORT_ANSWER",
+        "ESSAY"
+    ],
+    "default_question_type": "CALCULATION",
+    "ai_prompt": {
+        "system": "You are extracting questions from Cambridge International A-Level Accounting Paper 3 (9706) - Financial Accounting. This paper has 3 main questions that reference Source A, B, and C from an insert. Each main question has multiple sub-parts labeled (a), (b), (c), etc. IMPORTANT: Extract each sub-part as a separate question. Include the mark allocation shown in brackets [X]. Note references to 'Read Source A/B/C' but these are in a separate insert document.",
+        "few_shot_examples": [
+            {
+                "input": "1 Read Source A in the insert.\n(a) Explain why the club adopts the policy of spreading life membership fees over ten years equally. [3]",
+                "output": {
+                    "number": "1(a)",
+                    "text": "Read Source A in the insert. Explain why the club adopts the policy of spreading life membership fees over ten years equally.",
+                    "type": "SHORT_ANSWER",
+                    "marks": 3
+                }
+            },
+            {
+                "input": "(b) Calculate the profit/loss from operating the vending machine for the year ended 31 December 2024. [2]",
+                "output": {
+                    "number": "1(b)",
+                    "text": "Calculate the profit/loss from operating the vending machine for the year ended 31 December 2024.",
+                    "type": "CALCULATION",
+                    "marks": 2
+                }
+            },
+            {
+                "input": "2 Read Source B in the insert.\n(a) Prepare the statement of changes in equity for the year ended 31 December 2024. A total column is required. [6]",
+                "output": {
+                    "number": "2(a)",
+                    "text": "Read Source B in the insert. Prepare the statement of changes in equity for the year ended 31 December 2024. A total column is required.",
+                    "type": "CALCULATION",
+                    "marks": 6
+                }
+            }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 5000
+    },
+    "validation_rules": {
+        "min_questions": 10,
+        "max_questions": 20,
+        "min_question_length": 20,
+        "max_question_length": 600,
+        "must_contain_keywords": [],
+        "forbidden_keywords": [
+            "INSTRUCTIONS",
+            "Answer all questions",
+            "total mark for this paper"
+        ],
+        "allow_subsections": true
+    },
+    "typical_duration_minutes": 90,
+    "total_marks": 75,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "Papers 31/32/33 are variants. Structure: 3 main questions referencing Insert Sources A, B, C. Each question has sub-parts (a), (b), (c)... Extract each sub-part separately. Marks shown in brackets [X]. Questions involve calculations, statement preparation, and explanations."
+}

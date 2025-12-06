@@ -1,0 +1,86 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "Accounting",
+    "subject_code": "9706",
+    "paper_number": "2",
+    "paper_name": "Fundamentals of Accounting",
+    "has_sections": false,
+    "sections": [],
+    "question_number_pattern": {
+        "regex": "^Question \\d+",
+        "examples": [
+            "Question 1",
+            "Question 2",
+            "Question 3",
+            "Question 4"
+        ],
+        "description": "Questions labeled as 'Question 1', 'Question 2' etc."
+    },
+    "marks_pattern": {
+        "regex": "\\[(\\d+)\\]|\\((\\d+) marks?\\)",
+        "examples": [
+            "[15]",
+            "[30]",
+            "(15 marks)",
+            "(30 marks)"
+        ],
+        "description": "Marks in square brackets or parentheses"
+    },
+    "ignore_patterns": [
+        "^ACCOUNTING",
+        "^Paper \\d+",
+        "^Additional Materials",
+        "^READ THESE INSTRUCTIONS",
+        "^Answer all questions",
+        "^Calculators? (are )?(may be )?permitted",
+        "^International accounting",
+        "^Write your",
+        "^At the end of the examination",
+        "^UCLES \\d+",
+        "^\\[Turn over\\]",
+        "^Cambridge International"
+    ],
+    "allowed_question_types": [
+        "STRUCTURED",
+        "CALCULATION"
+    ],
+    "default_question_type": "STRUCTURED",
+    "ai_prompt": {
+        "system": "You are extracting questions from Cambridge International AS Level Accounting Paper 2 (9706) - Fundamentals of Accounting. This paper has 4 structured questions covering financial and cost accounting. Typical structure: 3 financial accounting questions (one 30 marks, two 15 marks each) and 1 cost accounting question (30 marks). Questions often include scenarios with financial data, ledger extracts, or trial balances. Extract each question with its scenario text. IMPORTANT: Include the full context/scenario as part of the question text.",
+        "few_shot_examples": [
+            {
+                "input": "Question 1\n\nThe following trial balance was extracted from the books of Ahmed at 31 March 2023.\n\n[Trial balance data follows...]\n\nRequired:\n(a) Prepare the income statement for the year ended 31 March 2023. [15]\n(b) Prepare the statement of financial position as at 31 March 2023. [15]",
+                "output": {
+                    "number": "1",
+                    "text": "The following trial balance was extracted from the books of Ahmed at 31 March 2023. [Trial balance data]. Required: (a) Prepare the income statement for the year ended 31 March 2023. (b) Prepare the statement of financial position as at 31 March 2023.",
+                    "type": "STRUCTURED",
+                    "marks": 30
+                }
+            }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 6000
+    },
+    "validation_rules": {
+        "min_questions": 3,
+        "max_questions": 5,
+        "min_question_length": 100,
+        "max_question_length": 3000,
+        "must_contain_keywords": [
+            "Prepare",
+            "Calculate",
+            "Required"
+        ],
+        "forbidden_keywords": [
+            "Answer all questions",
+            "READ THESE"
+        ],
+        "allow_subsections": true
+    },
+    "typical_duration_minutes": 105,
+    "total_marks": 90,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "Paper 2 has 4 questions. Questions include detailed scenarios with financial data tables. Sub-parts labeled (a), (b), (c). Calculators permitted. Use international accounting terminology and formats."
+}

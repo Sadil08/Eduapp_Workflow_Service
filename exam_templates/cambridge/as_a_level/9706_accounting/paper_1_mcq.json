@@ -1,0 +1,89 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "Accounting",
+    "subject_code": "9706",
+    "paper_number": "11",
+    "paper_name": "Multiple Choice",
+    "has_sections": false,
+    "question_number_pattern": {
+        "regex": "^\\d+\\s+[A-Z]",
+        "examples": [
+            "1 Partners may be liable",
+            "2 A business has the",
+            "30 The actual output"
+        ],
+        "description": "Questions start with number followed by space and text or table"
+    },
+    "marks_pattern": null,
+    "ignore_patterns": [
+        "^INSTRUCTIONS",
+        "^INFORMATION",
+        "^You must answer",
+        "^There are thirty questions",
+        "^For each question there are four",
+        "^Follow the instructions",
+        "^Write in soft pencil",
+        "^Write your name",
+        "^Do not use correction",
+        "^Do not write on any bar",
+        "^You may use a calculator",
+        "^The total mark for this paper",
+        "^Each correct answer",
+        "^Any rough working",
+        "^Cambridge International",
+        "^ACCOUNTING \\d+",
+        "^Paper \\d+",
+        "^May/June \\d+",
+        "^\\d+ hour",
+        "^\\* \\d+ \\*"
+    ],
+    "allowed_question_types": [
+        "MCQ"
+    ],
+    "default_question_type": "MCQ",
+    "ai_prompt": {
+        "system": "You are extracting MCQ questions from Cambridge International A-Level Accounting Paper 1 (9706). This paper has exactly 30 multiple choice questions numbered 1-30. Each question has 4 options labeled A, B, C, D. Some questions include tables with financial data. IMPORTANT: Extract ONLY the actual MCQ questions, not instructions or headers. For each question, capture the question text (including any table data) and all 4 options with their labels.",
+        "few_shot_examples": [
+            {
+                "input": "1 Partners may be liable for the actions of the other partners.\n2 Profits have to be shared between partners.\n3 There is a risk of disputes between partners.\nA 1, 2 and 3\nB 1 and 2 only\nC 1 and 3 only\nD 2 and 3 only",
+                "output": {
+                    "number": "1",
+                    "text": "Partners may be liable for the actions of the other partners. Profits have to be shared between partners. There is a risk of disputes between partners. A) 1, 2 and 3 B) 1 and 2 only C) 1 and 3 only D) 2 and 3 only",
+                    "type": "MCQ",
+                    "marks": 1
+                }
+            },
+            {
+                "input": "2 A business has the following balances at the end of a financial period.\n$\n102 000 non-current assets\n39 000 trade receivables\n27 000 trade payables\n65 000 profit for the period\n32 000 drawings\n50 000 long-term loan\nWhat is the closing balance on the owner's capital account at the end of the financial period?\nA $32 000\nB $64 000\nC $97 000\nD $141 000",
+                "output": {
+                    "number": "2",
+                    "text": "A business has the following balances at the end of a financial period: non-current assets $102,000; trade receivables $39,000; trade payables $27,000; profit for the period $65,000; drawings $32,000; long-term loan $50,000. What is the closing balance on the owner's capital account at the end of the financial period? A) $32,000 B) $64,000 C) $97,000 D) $141,000",
+                    "type": "MCQ",
+                    "marks": 1
+                }
+            }
+        ],
+        "temperature": 0.1,
+        "max_tokens": 6000
+    },
+    "validation_rules": {
+        "min_questions": 28,
+        "max_questions": 30,
+        "min_question_length": 30,
+        "max_question_length": 800,
+        "must_contain_keywords": [],
+        "forbidden_keywords": [
+            "INSTRUCTIONS",
+            "Answer all questions",
+            "Use a calculator",
+            "Do not write"
+        ],
+        "allow_subsections": false
+    },
+    "typical_duration_minutes": 60,
+    "total_marks": 30,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "Paper 11/12/13 are variants - same structure, 30 MCQs, 1 mark each. Questions may contain tables with financial data. Extract question text + all 4 options (A, B, C, D) as a single MCQ item."
+}

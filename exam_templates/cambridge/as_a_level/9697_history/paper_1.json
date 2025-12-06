@@ -1,0 +1,114 @@
+{
+    "exam_board": "Cambridge International",
+    "qualification": "AS/A-Level",
+    "subject": "History",
+    "subject_code": "9697",
+    "paper_number": "1",
+    "paper_name": "Modern European History, 1789–1939",
+    "has_sections": true,
+    "sections": [
+        {
+            "name": "Section A",
+            "description": "Source-based question - analyze historical sources",
+            "required": true,
+            "questions_to_answer": 1,
+            "total_available": 1
+        },
+        {
+            "name": "Section B",
+            "description": "Essay questions on European history",
+            "required": true,
+            "questions_to_answer": 3,
+            "total_available": 7
+        }
+    ],
+    "question_number_pattern": {
+        "regex": "^\\d+\\s+[A-Z]",
+        "examples": [
+            "1 Read the Sources",
+            "2 To what extent",
+            "3 How far"
+        ],
+        "description": "Questions start with number followed by space and capital letter"
+    },
+    "marks_pattern": null,
+    "ignore_patterns": [
+        "^Section [A-Z]",
+        "^Answer Question \\d+",
+        "^Answer any (two|three|four)",
+        "^Read these instructions",
+        "^Write your",
+        "^Additional Materials",
+        "^DO NOT WRITE",
+        "^At the end of the examination",
+        "^All questions.*carry equal marks",
+        "^This document consists",
+        "^UCLES \\d+",
+        "^\\[Turn over\\]",
+        "^Cambridge International"
+    ],
+    "allowed_question_types": [
+        "ESSAY",
+        "SOURCE_ANALYSIS"
+    ],
+    "default_question_type": "ESSAY",
+    "ai_prompt": {
+        "system": "You are extracting questions from Cambridge International A-Level History Paper 1 (9697). This paper covers Modern European History, 1789-1939. Structure: Section A has 1 source-based question where students analyze 5 historical sources (labeled Source A through Source E). Section B has essay questions. IMPORTANT: Ignore all instructions, section headers, and administrative text. Only extract actual questions that students must answer.",
+        "few_shot_examples": [
+            {
+                "input": "2 To what extent did Napoleon achieve absolute rule from 1799 to 1815?",
+                "output": {
+                    "number": "2",
+                    "text": "To what extent did Napoleon achieve absolute rule from 1799 to 1815?",
+                    "type": "ESSAY",
+                    "marks": 0
+                }
+            },
+            {
+                "input": "3 How far did the Industrial Revolution do more to improve or to worsen the social conditions of the poor by the end of the nineteenth century?",
+                "output": {
+                    "number": "3",
+                    "text": "How far did the Industrial Revolution do more to improve or to worsen the social conditions of the poor by the end of the nineteenth century?",
+                    "type": "ESSAY",
+                    "marks": 0
+                }
+            },
+            {
+                "input": "1 'Britain could have done more to preserve peace.' Use Sources A–E to show how far the evidence confirms this statement.",
+                "output": {
+                    "number": "1",
+                    "text": "'Britain could have done more to preserve peace.' Use Sources A–E to show how far the evidence confirms this statement.",
+                    "type": "SOURCE_ANALYSIS",
+                    "marks": 0
+                }
+            }
+        ],
+        "temperature": 0.2,
+        "max_tokens": 4000
+    },
+    "validation_rules": {
+        "min_questions": 4,
+        "max_questions": 10,
+        "min_question_length": 30,
+        "max_question_length": 500,
+        "must_contain_keywords": [
+            "To what extent",
+            "How far",
+            "Why did",
+            "Discuss",
+            "Use Sources"
+        ],
+        "forbidden_keywords": [
+            "Answer Question",
+            "Section A",
+            "Section B",
+            "Read these instructions"
+        ],
+        "allow_subsections": false
+    },
+    "typical_duration_minutes": 180,
+    "total_marks": null,
+    "version": "1.0.0",
+    "created_by": "system",
+    "notes": "History paper 1 has equal marks for all questions (not shown on paper). Section A source-based question typically worth more. Students must answer all of Section A and any 3 from Section B."
+}
